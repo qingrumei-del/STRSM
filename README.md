@@ -14,6 +14,7 @@ data/                  PTM inputs (prescriptions, vocabularies, split indices, h
 data_TCM/              TCM-SFT inputs (prescriptions, vocabularies, split indices, features, Pharmacopoeia tables)
 processing_data/       PTM co-occurrence graphs and symptom/herb features
 results/               multi-seed results: main table, per-seed details, significance tests, raw logs
+`results/TCM-SFT_perseed/`  per-run outputs of all five models over five seeds on TCM-SFT (the data source of Supporting Information Table S2)
 ```
 
 ## Models (code/)
