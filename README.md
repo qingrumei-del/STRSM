@@ -15,6 +15,8 @@ data_TCM/              TCM-SFT inputs (prescriptions, vocabularies, split indice
 processing_data/       PTM co-occurrence graphs and symptom/herb features
 results/               multi-seed results: main table, per-seed details, significance tests, raw logs
 `results/TCM-SFT_perseed/`  per-run outputs of all five models over five seeds on TCM-SFT (the data source of Supporting Information Table S2)
+`results/PTM_trainonly_perseed.csv`  per-run outputs of STRSM under the strictly training-only graph protocol on PTM
+`results/TCM-SFT_perseed/STRSM_trainonly_seed*.csv`  per-run outputs of STRSM under the strictly training-only graph protocol on TCM-SFT
 ```
 
 ## Models (code/)
@@ -60,3 +62,5 @@ The three co-occurrence graphs (symptom–symptom, symptom–herb, herb–herb) 
 ## Results
 
 `results/table6_main.csv` — six variants × nine metrics (mean ± std over seeds 42–46); `table6_perseed.csv` — per-seed details; `table6_significance.csv` — paired t-tests (STRSM full vs. each variant); `results/raw/` — raw multi-seed logs.
+
+Sensitivity analysis of the graph protocol (Table 8 in the paper): the strictly training-only runs of STRSM are in `results/PTM_trainonly_perseed.csv` (PTM) and `results/TCM-SFT_perseed/STRSM_trainonly_seed*.csv` (TCM-SFT). Their main-protocol counterparts are the STRSM (full) rows of `table6_perseed.csv` and `results/TCM-SFT_perseed/STRSM_seed*.csv`. These files are the data source of Supporting Information Table S4.
