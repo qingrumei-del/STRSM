@@ -11,8 +11,7 @@ Usage:
                                          # training-only protocol of the sensitivity analysis)
 
 Outputs (int32 0/1, symmetric, zero diagonal):
-    main      -> ../data_TCM/{symptom_symptom,herb_herb}_graph_trainval.npy
-                 ../data_TCM/symptom_herb_graph_train.npy
+    main      -> ../data_TCM/{symptom_symptom,herb_herb,symptom_herb}_graph_trainval.npy
     trainonly -> ../data_TCM/{symptom_symptom,herb_herb}_graph_trainonly.npy
 """
 import os
@@ -63,8 +62,8 @@ if protocol == 'main':
         if s.size and h.size:
             sh[np.ix_(s, h)] = 1
             sh[np.ix_(h, s)] = 1
-    np.save(os.path.join(DATA, 'symptom_herb_graph_train.npy'), sh)
-    print(f'sh: shape={sh.shape} nnz={int((sh != 0).sum())} -> ../data_TCM/symptom_herb_graph_train.npy')
+    np.save(os.path.join(DATA, 'symptom_herb_graph_trainval.npy'), sh)
+    print(f'sh: shape={sh.shape} nnz={int((sh != 0).sum())} -> ../data_TCM/symptom_herb_graph_trainval.npy')
 else:  # cross-check: the train-only graphs must be subsets of the released trainval ones
     for name, a, main_f in [('ss', ss, 'symptom_symptom_graph_trainval.npy'),
                             ('hh', hh, 'herb_herb_graph_trainval.npy')]:
