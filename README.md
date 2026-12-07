@@ -42,7 +42,7 @@ Main results (F1@10, mean ± std over seeds 42–46): STRSM (full) **0.2637 ± 0
 | `prepare_data_TCM.py` | Dataset construction: symptom/herb extraction from the structured clinical records, herb-name normalization, group-aware 6:2:2 split (seed 42) |
 | `symptom_features_tcm.py` | Symptom features: two-stage Word2Vec (Skip-Gram pre-training on classical TCM texts → fine-tuning on training prescriptions only) |
 | `herb_features_tcm23.py` | Herb features: 23-dimensional graded attribute vectors from the Pharmacopoeia database (894 herbs, four-step name matching) |
-| `build_tcm_graphs.py` | Graph construction: rebuilds the released co-occurrence graphs from the prescriptions and split indices (`main` builds ss/hh from train+val, `trainonly` builds them from train only; the symptom–herb graph is built from train only under both protocols) |
+| `build_tcm_graphs.py` | Graph construction: rebuilds the released co-occurrence graphs from the prescriptions and split indices (train+val under the main protocol, train only under the strictly training-only protocol) |
 
 Launch: `SEEDS=42,43,44,45,46 python "code_tcm_sft/strsm_tcm_sft.py"` (defaults reproduce the paper configuration). The script reads `../data_TCM/` by relative path.
 
@@ -52,13 +52,13 @@ Launch: `SEEDS=42,43,44,45,46 python "code_tcm_sft/strsm_tcm_sft.py"` (defaults 
 
 **processing_data/** (PTM): three co-occurrence graphs (`*_graph_train_622m.npy`, built from train+val only), the strictly training-only graphs (`*_graph_trainonly.npy`) with `cold_nodes_trainonly.npz`, `cold_nodes_622m.npz`, `symptom_features.npy`, `herb_features.npy`.
 
-**data_TCM/** (TCM-SFT): `pre_symptoms.txt`, `pre_herbs.txt`, `split_indices.npz` (group-aware 6:2:2 = 8741/2913/2913, seed 42), `symptom_features_w2v.npy` (classically pre-trained 100-d symptom embeddings), `herb_attr23.npy` (23-d graded herb attributes), `herbs_info.json`, vocabularies, and the co-occurrence graphs released as int32 0/1 symmetric adjacency matrices: `{symptom_symptom,herb_herb}_graph_trainval.npy` (train+val, the main protocol), `{symptom_symptom,herb_herb}_graph_trainonly.npy` (train only, the strictly training-only protocol), and `symptom_herb_graph_train.npy` (train only, under both protocols). All of them are rebuilt bit-for-bit by `code_tcm_sft/build_tcm_graphs.py`.
+**data_TCM/** (TCM-SFT): `pre_symptoms.txt`, `pre_herbs.txt`, `split_indices.npz` (group-aware 6:2:2 = 8741/2913/2913, seed 42), `symptom_features_w2v.npy` (classically pre-trained 100-d symptom embeddings), `herb_attr23.npy` (23-d graded herb attributes), `herbs_info.json`, vocabularies, and the co-occurrence graphs released as int32 0/1 symmetric adjacency matrices: `{symptom_symptom,herb_herb}_graph_trainval.npy` and `symptom_herb_graph_train.npy` (train+val, the main protocol), and `{symptom_symptom,herb_herb}_graph_trainonly.npy` (train only, the strictly training-only protocol). All of them are rebuilt bit-for-bit by `code_tcm_sft/build_tcm_graphs.py`.
 
 **Note on Chinese literals:** the processing scripts contain Chinese string tables (section labels, herb-name alias mappings, and the graded property tables). These are lookup tables required to parse the Chinese Pharmacopoeia and the Chinese clinical source text, and are integral to the pipeline.
 
 ## Leakage prevention
 
-On the PTM dataset, the three co-occurrence graphs (symptom–symptom, symptom–herb, herb–herb) are constructed **exclusively from the training and validation prescriptions**. On the TCM-SFT dataset, the symptom–symptom and herb–herb graphs follow the same rule, while the symptom–herb graph is built from the training prescriptions only. In both cases the test partition contributes no edges and is evaluated exactly once. The strictly training-only graphs used in the sensitivity analysis are also released: on PTM all three graphs are rebuilt from the training prescriptions alone, and on TCM-SFT the symptom–symptom and herb–herb graphs are rebuilt while the symptom–herb graph is unchanged. The symptom Word2Vec embeddings are fine-tuned on training prescriptions only. A group-aware split guarantees that identical prescriptions never span subsets.
+On both datasets, the three co-occurrence graphs (symptom–symptom, symptom–herb, herb–herb) are constructed **exclusively from the training and validation prescriptions**; the test partition contributes no edges and is evaluated exactly once. The strictly training-only graphs used in the sensitivity analysis are also released: on both datasets all three graphs are rebuilt from the training prescriptions alone. The symptom Word2Vec embeddings are fine-tuned on training prescriptions only. A group-aware split guarantees that identical prescriptions never span subsets.
 
 ## Results
 
