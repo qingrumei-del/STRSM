@@ -62,6 +62,6 @@ On both datasets, the three co-occurrence graphs (symptom–symptom, symptom–h
 
 ## Results
 
-`results/table6_main.csv` — six variants × nine metrics (mean ± std over seeds 42–46); `table6_perseed.csv` — per-seed details; `table6_significance.csv` — paired t-tests (STRSM full vs. each variant); `results/raw/` — raw multi-seed logs.
+`results/table6_main.csv` — six variants × nine metrics (mean ± std over seeds 42–46); `table6_perseed.csv` — per-seed details; `table6_significance.csv` — paired t-tests (STRSM full vs. each variant); `results/TCM-SFT_significance.csv` — paired t-tests of STRSM vs. each baseline on TCM-SFT (raw and Holm-adjusted p, the data source of Supporting Information Table S3 Panel A); `results/raw/` — raw multi-seed logs.
 
 Sensitivity analysis of the graph protocol (Table 8 in the paper): the strictly training-only runs of STRSM are in `results/PTM_trainonly_perseed.csv` (PTM) and `results/TCM-SFT_perseed/STRSM_trainonly_seed*.csv` (TCM-SFT). Their main-protocol counterparts are the STRSM (full) rows of `table6_perseed.csv` and `results/TCM-SFT_perseed/STRSM_seed*.csv`. These files are the data source of Supporting Information Table S4, and the corresponding training-only graphs are `processing_data/*_graph_trainonly.npy` (PTM) and `data_TCM/*_graph_trainonly.npy` (TCM-SFT).
